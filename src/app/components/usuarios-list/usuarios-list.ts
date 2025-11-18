@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, OnInit, ViewChild, AfterViewInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatTableModule, MatTableDataSource } from '@angular/material/table';
 import { MatButtonModule } from '@angular/material/button';
@@ -58,7 +58,8 @@ export class UsuariosListComponent implements OnInit, AfterViewInit {
   constructor(
     private usuariosService: UsuariosService,
     private dialog: MatDialog,
-    private snackBar: MatSnackBar
+    private snackBar: MatSnackBar,
+    private cdr: ChangeDetectorRef
   ) {}
 
   ngOnInit(): void {
@@ -70,12 +71,19 @@ export class UsuariosListComponent implements OnInit, AfterViewInit {
    * Configura el paginador y ordenamiento
    */
   ngAfterViewInit(): void {
-    // Configurar el tamaño de página inicial antes de asignar al dataSource
-    if (this.paginator) {
-      this.paginator.pageSize = 5;
-    }
     this.dataSource.paginator = this.paginator;
     this.dataSource.sort = this.sort;
+    
+    // Forzar el pageSize después de asignar el paginator
+    if (this.paginator) {
+      this.paginator.pageSize = 5;
+      this.paginator.page.emit({
+        pageIndex: 0,
+        pageSize: 5,
+        length: this.dataSource.data.length
+      });
+      this.cdr.detectChanges();
+    }
   }
 
   /**
