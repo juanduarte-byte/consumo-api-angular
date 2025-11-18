@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatTableModule, MatTableDataSource } from '@angular/material/table';
 import { MatButtonModule } from '@angular/material/button';
@@ -41,7 +41,7 @@ import { UsuarioFormComponent } from '../usuario-form/usuario-form';
   templateUrl: './usuarios-list.html',
   styleUrl: './usuarios-list.css',
 })
-export class UsuariosListComponent implements OnInit {
+export class UsuariosListComponent implements OnInit, AfterViewInit {
   // Columnas que se mostrarán en la tabla
   columnas: string[] = ['id', 'name', 'username', 'email', 'phone', 'website', 'acciones'];
   
@@ -66,6 +66,15 @@ export class UsuariosListComponent implements OnInit {
   }
 
   /**
+   * Se ejecuta después de que la vista se inicialice
+   * Configura el paginador y ordenamiento
+   */
+  ngAfterViewInit(): void {
+    this.dataSource.paginator = this.paginator;
+    this.dataSource.sort = this.sort;
+  }
+
+  /**
    * Carga la lista de usuarios desde la API
    * Muestra un spinner mientras se cargan los datos
    */
@@ -74,9 +83,6 @@ export class UsuariosListComponent implements OnInit {
     this.usuariosService.getUsuarios().subscribe({
       next: (data) => {
         this.dataSource.data = data;
-        // Configurar paginador y ordenamiento después de cargar los datos
-        this.dataSource.paginator = this.paginator;
-        this.dataSource.sort = this.sort;
         this.loading = false;
       },
       error: (error) => {
@@ -126,21 +132,33 @@ export class UsuariosListComponent implements OnInit {
 
     dialogRef.afterClosed().subscribe(resultado => {
       if (resultado && usuario.id) {
-        this.usuariosService.updateUsuario(usuario.id, resultado).subscribe({
-          next: (usuarioActualizado) => {
-            // Actualizar el usuario en la tabla
-            const index = this.dataSource.data.findIndex(u => u.id === usuario.id);
-            if (index !== -1) {
-              const datos = this.dataSource.data;
-              datos[index] = usuarioActualizado;
-              this.dataSource.data = datos;
-            }
-            this.mostrarMensaje('Usuario actualizado exitosamente', 'success');
-          },
-          error: (error) => {
-            this.mostrarMensaje('Error al actualizar usuario: ' + error.message, 'error');
+        // Para IDs mayores a 10, JSONPlaceholder no los tiene, así que actualizamos localmente
+        if (usuario.id > 10) {
+          const index = this.dataSource.data.findIndex(u => u.id === usuario.id);
+          if (index !== -1) {
+            const datos = this.dataSource.data;
+            datos[index] = { ...resultado, id: usuario.id };
+            this.dataSource.data = datos;
           }
-        });
+          this.mostrarMensaje('Usuario actualizado exitosamente (modo local)', 'success');
+        } else {
+          // Para IDs del 1-10, usar la API real
+          this.usuariosService.updateUsuario(usuario.id, resultado).subscribe({
+            next: (usuarioActualizado) => {
+              // Actualizar el usuario en la tabla
+              const index = this.dataSource.data.findIndex(u => u.id === usuario.id);
+              if (index !== -1) {
+                const datos = this.dataSource.data;
+                datos[index] = usuarioActualizado;
+                this.dataSource.data = datos;
+              }
+              this.mostrarMensaje('Usuario actualizado exitosamente', 'success');
+            },
+            error: (error) => {
+              this.mostrarMensaje('Error al actualizar usuario: ' + error.message, 'error');
+            }
+          });
+        }
       }
     });
   }
