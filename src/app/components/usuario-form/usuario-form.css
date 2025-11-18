@@ -2,20 +2,25 @@
 h2[mat-dialog-title] {
   color: #3f51b5;
   font-weight: 500;
-  margin: 0;
+  margin: 0 0 20px 0;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #e0e0e0;
 }
 
 /* Contenido del diálogo */
 mat-dialog-content {
-  min-width: 400px;
-  padding: 20px 0;
+  min-width: 500px;
+  max-height: 70vh;
+  padding: 24px 24px 0 24px !important;
+  overflow-y: auto;
 }
 
 /* Formulario con espaciado vertical */
 .usuario-form {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 20px;
+  padding: 10px 0;
 }
 
 /* Campos de formulario a ancho completo */
@@ -23,32 +28,48 @@ mat-dialog-content {
   width: 100%;
 }
 
+/* Asegurar que los labels sean visibles */
+mat-form-field {
+  display: block;
+}
+
+mat-label {
+  color: rgba(0, 0, 0, 0.87) !important;
+  font-size: 16px !important;
+}
+
 /* Iconos de prefijo con color primario */
 mat-icon[matPrefix] {
   color: #3f51b5;
-  margin-right: 8px;
+  margin-right: 12px;
+  font-size: 20px;
 }
 
 /* Botones de acción con espaciado */
 mat-dialog-actions {
-  padding: 16px 0;
+  padding: 20px 24px !important;
   gap: 12px;
+  border-top: 1px solid #e0e0e0;
+  margin-top: 20px;
 }
 
 mat-dialog-actions button {
   display: flex;
   align-items: center;
   gap: 8px;
+  min-width: 120px;
 }
 
 /* Responsividad para móviles */
 @media (max-width: 600px) {
   mat-dialog-content {
-    min-width: 280px;
+    min-width: 300px;
+    padding: 16px 16px 0 16px !important;
   }
   
   mat-dialog-actions {
     flex-direction: column;
+    padding: 16px !important;
   }
   
   mat-dialog-actions button {

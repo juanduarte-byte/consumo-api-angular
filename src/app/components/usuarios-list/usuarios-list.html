@@ -10,7 +10,7 @@
     <mat-card-content>
       <!-- Barra de acciones: búsqueda y botón agregar -->
       <div class="acciones-barra">
-        <mat-form-field class="filtro-field">
+        <mat-form-field appearance="outline" class="filtro-field">
           <mat-label>Buscar usuario</mat-label>
           <input matInput (keyup)="aplicarFiltro($event)" placeholder="Nombre, email, teléfono..." />
           <mat-icon matSuffix>search</mat-icon>
@@ -93,7 +93,8 @@
 
         <!-- Paginador de Material -->
         <mat-paginator 
-          [pageSizeOptions]="[5, 10, 20]" 
+          [pageSizeOptions]="[5, 10, 20]"
+          [pageSize]="5"
           showFirstLastButtons
           aria-label="Seleccionar página de usuarios">
         </mat-paginator>
