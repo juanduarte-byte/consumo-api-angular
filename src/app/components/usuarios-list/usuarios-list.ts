@@ -70,6 +70,10 @@ export class UsuariosListComponent implements OnInit, AfterViewInit {
    * Configura el paginador y ordenamiento
    */
   ngAfterViewInit(): void {
+    // Configurar el tamaño de página inicial antes de asignar al dataSource
+    if (this.paginator) {
+      this.paginator.pageSize = 5;
+    }
     this.dataSource.paginator = this.paginator;
     this.dataSource.sort = this.sort;
   }
