@@ -1,1 +1,47 @@
-/* You can add global styles to this file, and also import other style files */
+/* Estilos globales de la aplicación */
+
+html, body { 
+  height: 100%; 
+}
+
+body { 
+  margin: 0; 
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+  background-color: #f5f5f5;
+}
+
+/* Estilos personalizados para SnackBar de éxito */
+.snackbar-success {
+  background-color: #4caf50 !important;
+  color: white !important;
+}
+
+.snackbar-success .mat-mdc-snack-bar-label {
+  color: white !important;
+}
+
+/* Estilos personalizados para SnackBar de error */
+.snackbar-error {
+  background-color: #f44336 !important;
+  color: white !important;
+}
+
+.snackbar-error .mat-mdc-snack-bar-label {
+  color: white !important;
+}
+
+/* Mejoras de accesibilidad y UX */
+* {
+  box-sizing: border-box;
+}
+
+/* Animaciones suaves para transiciones */
+.mat-mdc-dialog-container {
+  border-radius: 8px !important;
+}
+
+/* Mejora visual de botones deshabilitados */
+button:disabled {
+  cursor: not-allowed !important;
+  opacity: 0.6;
+}

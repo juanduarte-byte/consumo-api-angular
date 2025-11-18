@@ -1,0 +1,107 @@
+/* Contenedor principal con padding y centrado */
+.container {
+  padding: 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* Tarjeta de Material con sombra suave */
+mat-card {
+  margin: 20px 0;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+mat-card-title h1 {
+  margin: 0;
+  color: #3f51b5;
+  font-weight: 500;
+}
+
+/* Barra de acciones: búsqueda y botón agregar */
+.acciones-barra {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.filtro-field {
+  flex: 1;
+  min-width: 250px;
+}
+
+.boton-agregar {
+  height: 56px;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Contenedor de carga centrado */
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 50px;
+}
+
+/* Contenedor de la tabla con scroll horizontal en pantallas pequeñas */
+.tabla-container {
+  overflow-x: auto;
+}
+
+/* Estilos de la tabla */
+table {
+  width: 100%;
+}
+
+th.mat-header-cell {
+  font-weight: 600;
+  font-size: 14px;
+  color: #3f51b5;
+}
+
+td.mat-cell {
+  font-size: 14px;
+}
+
+/* Botones de acciones en la tabla */
+button[mat-icon-button] {
+  margin: 0 4px;
+}
+
+/* Paginador con mejor espaciado */
+mat-paginator {
+  margin-top: 20px;
+}
+
+/* Responsividad para tablets y móviles */
+@media (max-width: 768px) {
+  .container {
+    padding: 10px;
+  }
+  
+  .acciones-barra {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .filtro-field {
+    width: 100%;
+  }
+  
+  .boton-agregar {
+    width: 100%;
+    justify-content: center;
+  }
+  
+  /* Ajustar tamaño de fuente en móviles */
+  th.mat-header-cell,
+  td.mat-cell {
+    font-size: 12px;
+    padding: 8px 4px;
+  }
+}

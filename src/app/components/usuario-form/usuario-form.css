@@ -1,0 +1,58 @@
+/* Título del diálogo */
+h2[mat-dialog-title] {
+  color: #3f51b5;
+  font-weight: 500;
+  margin: 0;
+}
+
+/* Contenido del diálogo */
+mat-dialog-content {
+  min-width: 400px;
+  padding: 20px 0;
+}
+
+/* Formulario con espaciado vertical */
+.usuario-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Campos de formulario a ancho completo */
+.full-width {
+  width: 100%;
+}
+
+/* Iconos de prefijo con color primario */
+mat-icon[matPrefix] {
+  color: #3f51b5;
+  margin-right: 8px;
+}
+
+/* Botones de acción con espaciado */
+mat-dialog-actions {
+  padding: 16px 0;
+  gap: 12px;
+}
+
+mat-dialog-actions button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Responsividad para móviles */
+@media (max-width: 600px) {
+  mat-dialog-content {
+    min-width: 280px;
+  }
+  
+  mat-dialog-actions {
+    flex-direction: column;
+  }
+  
+  mat-dialog-actions button {
+    width: 100%;
+    justify-content: center;
+  }
+}
